@@ -18,6 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install Pillow
+        run: python3 -m pip install --quiet pillow
+
       - name: Generate poster with live data
         run: python3 scripts/generate_poster.py
         env:

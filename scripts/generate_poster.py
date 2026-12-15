@@ -118,19 +118,39 @@ def build(user):
 
 
 def header_gif():
-    """Embeds assets/header.gif (any letter case, if present) in the blue ID box, with the duotone filter."""
-    # Accepts header.gif with any letter case (header.GIF, Header.Gif...)
+    """CSS background for the blue ID box built from assets/header.gif (any letter case).
+
+    The duotone look (black on blue) is baked into the frames with Pillow, because Safari /
+    the GitHub iOS app misplace CSS filters and blend modes inside the SVG.
+    """
     found = next((f for f in (ROOT / "assets").iterdir() if f.name.lower() == HEADER_GIF.name), None)
     if found is None:
         return ""
-    data = found.read_bytes()
-    if len(data) > MAX_GIF_BYTES:
-        print(f"header.gif pesa {len(data) // 1024} KB (máximo {MAX_GIF_BYTES // 1024} KB): no se incrusta")
+    if found.stat().st_size > MAX_GIF_BYTES:
+        print(f"{found.name} pesa {found.stat().st_size // 1024} KB (máximo {MAX_GIF_BYTES // 1024} KB): no se incrusta")
         return ""
-    b64 = base64.b64encode(data).decode()
-    return (f'<img src="data:image/gif;base64,{b64}" alt="" style="position: absolute; left: 0; top: 0; '
-            'width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.35); '
-            'mix-blend-mode: multiply"/>')
+    from io import BytesIO
+    from PIL import Image, ImageEnhance, ImageOps, ImageSequence
+
+    src = Image.open(found)
+    frames, durations = [], []
+    all_frames = list(ImageSequence.Iterator(src))
+    step = max(1, len(all_frames) // 90)  # keep at most ~90 frames
+    for i, frame in enumerate(all_frames):
+        if i % step:
+            continue
+        gray = frame.convert("L")
+        gray = ImageEnhance.Contrast(gray).enhance(1.35)
+        gray = ImageOps.fit(gray, (480, 200), method=Image.LANCZOS)
+        duo = ImageOps.colorize(gray, black="#0b0b0d", white="#3557e6")
+        frames.append(duo.convert("P", palette=Image.ADAPTIVE, colors=64))
+        durations.append(frame.info.get("duration", src.info.get("duration", 80)) * step)
+    buf = BytesIO()
+    frames[0].save(buf, "GIF", save_all=True, append_images=frames[1:], duration=durations, loop=0, optimize=True)
+    b64 = base64.b64encode(buf.getvalue()).decode()
+    print(f"header gif: {len(frames)} frames, {len(buf.getvalue()) // 1024} KB")
+    return (" background-image: radial-gradient(rgba(239,228,207,.22) 1px,transparent 1.3px), "
+            f"url(data:image/gif;base64,{b64}); background-size: 5px 5px, cover; background-position: 0 0, center;")
 
 
 def placeholder():
@@ -148,7 +168,7 @@ def main():
         if not token:
             sys.exit("Set GH_TOKEN (the workflow passes it in).")
         values = build(fetch(token))
-    values["HEADER_GIF"] = header_gif()
+    values["HEADER_GIF_BG"] = header_gif()
     for template, output in POSTERS:
         svg = template.read_text(encoding="utf-8")
         for key, val in values.items():
