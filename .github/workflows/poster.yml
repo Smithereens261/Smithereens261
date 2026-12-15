@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "assets/poster.template.svg"
+      - "assets/*.template.svg"
       - "scripts/generate_poster.py"
 
 jobs:
@@ -26,6 +26,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/poster.svg
+          git add assets/poster.svg assets/poster-mobile.svg
           git commit -m "Update poster" || exit 0
           git push

@@ -1,4 +1,4 @@
-"""Fills assets/poster.template.svg with live GitHub data and writes assets/poster.svg.
+"""Fills the poster templates (desktop and mobile) with live GitHub data and writes the SVGs.
 
 Run by .github/workflows/poster.yml every day. Locally: python scripts/generate_poster.py --sample
 """
@@ -11,8 +11,10 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TEMPLATE = ROOT / "assets" / "poster.template.svg"
-OUTPUT = ROOT / "assets" / "poster.svg"
+POSTERS = [
+    (ROOT / "assets" / "poster.template.svg", ROOT / "assets" / "poster.svg"),
+    (ROOT / "assets" / "poster-mobile.template.svg", ROOT / "assets" / "poster-mobile.svg"),
+]
 LOGIN = os.environ.get("GITHUB_USER") or os.environ.get("GITHUB_REPOSITORY_OWNER") or "Smithereens261"
 PALETTE = ["#f0731f", "#3557e6", "#efe4cf", "#6f6a60"]
 
@@ -127,11 +129,12 @@ def main():
         if not token:
             sys.exit("Set GH_TOKEN (the workflow passes it in).")
         values = build(fetch(token))
-    svg = TEMPLATE.read_text(encoding="utf-8")
-    for key, val in values.items():
-        svg = svg.replace("{{" + key + "}}", val)
-    OUTPUT.write_text(svg, encoding="utf-8")
-    print(f"wrote {OUTPUT.relative_to(ROOT)}", values["CONTRIBS"], values["STREAK"], values["REPOS"])
+    for template, output in POSTERS:
+        svg = template.read_text(encoding="utf-8")
+        for key, val in values.items():
+            svg = svg.replace("{{" + key + "}}", val)
+        output.write_text(svg, encoding="utf-8")
+        print(f"wrote {output.relative_to(ROOT)}", values["CONTRIBS"], values["STREAK"], values["REPOS"])
 
 
 if __name__ == "__main__":
