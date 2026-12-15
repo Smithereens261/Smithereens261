@@ -71,15 +71,15 @@ a{color:#f0731f}a:hover{color:#efe4cf}
 </div>
 <div style="border: 1.5px solid #3557e6; padding: 18px; display: flex; flex-direction: column; gap: 12px; font-family: 'Space Mono', monospace; font-size: 16px">
 <div style="color: #f0731f; letter-spacing: 2px; font-size: 15px">04 — ACTIVITY</div>
-<div style="display: flex; justify-content: space-between"><span>contributions / year</span><span style="color: #f0731f; font-weight: 700">—</span></div>
-<div style="height: 6px; background: #1d1d22"><div style="width: 0%; height: 6px; background: #f0731f"></div></div>
-<div style="display: flex; justify-content: space-between"><span>current streak</span><span style="color: #3557e6; font-weight: 700">—</span></div>
-<div style="height: 6px; background: #1d1d22"><div style="width: 0%; height: 6px; background: #3557e6"></div></div>
-<div style="display: flex; justify-content: space-between"><span>longest streak</span><span>—</span></div>
-<div style="display: flex; justify-content: space-between"><span>public repos</span><span>—</span></div>
-<div style="display: flex; height: 6px; margin-top: 4px"><div style="flex: 1; background: #1d1d22"></div></div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px"><span>—</span></div>
-<div style="font-size: 13px; color: #8a847a">updated —</div>
+<div style="display: flex; justify-content: space-between"><span>contributions / year</span><span style="color: #f0731f; font-weight: 700">20</span></div>
+<div style="height: 6px; background: #1d1d22"><div style="width: 4%; height: 6px; background: #f0731f"></div></div>
+<div style="display: flex; justify-content: space-between"><span>current streak</span><span style="color: #3557e6; font-weight: 700">1 day</span></div>
+<div style="height: 6px; background: #1d1d22"><div style="width: 100%; height: 6px; background: #3557e6"></div></div>
+<div style="display: flex; justify-content: space-between"><span>longest streak</span><span>1 day</span></div>
+<div style="display: flex; justify-content: space-between"><span>public repos</span><span>7</span></div>
+<div style="display: flex; height: 6px; margin-top: 4px"><div style="flex: 48; background: #f0731f"></div><div style="flex: 39; background: #3557e6"></div><div style="flex: 8; background: #efe4cf"></div><div style="flex: 4; background: #6f6a60"></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px"><span><span style="color: #f0731f">■</span> PHP 48%</span><span><span style="color: #3557e6">■</span> Blade 39%</span><span><span style="color: #efe4cf">■</span> Kotlin 8%</span><span><span style="color: #6f6a60">■</span> Python 4%</span></div>
+<div style="font-size: 13px; color: #8a847a">updated 2026-12-15</div>
 </div>
 <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
 <div class="xw" style="font-size: 30px; line-height: 1; color: #f0731f">¿qué<br/>construimos<br/>hoy?<svg xmlns="http://www.w3.org/2000/svg" width="14" height="26" viewBox="0 0 14 26" aria-hidden="true" style="margin-left: 6px; vertical-align: -3px"><rect width="14" height="26" fill="#f0731f"><animate attributeName="opacity" values="1;0" dur="1.1s" calcMode="discrete" repeatCount="indefinite"/></rect></svg></div>
