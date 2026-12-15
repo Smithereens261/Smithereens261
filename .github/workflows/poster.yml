@@ -7,7 +7,7 @@ on:
   push:
     paths:
       - "assets/*.template.svg"
-      - "assets/header.gif"
+      - "assets/[hH][eE][aA][dD][eE][rR].[gG][iI][fF]"
       - "scripts/generate_poster.py"
 
 jobs:

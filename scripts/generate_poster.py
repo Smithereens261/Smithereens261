@@ -17,7 +17,7 @@ POSTERS = [
     (ROOT / "assets" / "poster-mobile.template.svg", ROOT / "assets" / "poster-mobile.svg"),
 ]
 LOGIN = os.environ.get("GITHUB_USER") or os.environ.get("GITHUB_REPOSITORY_OWNER") or "Smithereens261"
-HEADER_GIF = ROOT / "assets" / "header.GIF"
+HEADER_GIF = ROOT / "assets" / "header.gif"
 MAX_GIF_BYTES = 5 * 1024 * 1024
 PALETTE = ["#f0731f", "#3557e6", "#efe4cf", "#6f6a60"]
 
@@ -118,10 +118,12 @@ def build(user):
 
 
 def header_gif():
-    """Embeds assets/header.gif (if present) in the blue ID box, with the duotone filter."""
-    if not HEADER_GIF.exists():
+    """Embeds assets/header.gif (any letter case, if present) in the blue ID box, with the duotone filter."""
+    # Accepts header.gif with any letter case (header.GIF, Header.Gif...)
+    found = next((f for f in (ROOT / "assets").iterdir() if f.name.lower() == HEADER_GIF.name), None)
+    if found is None:
         return ""
-    data = HEADER_GIF.read_bytes()
+    data = found.read_bytes()
     if len(data) > MAX_GIF_BYTES:
         print(f"header.gif pesa {len(data) // 1024} KB (máximo {MAX_GIF_BYTES // 1024} KB): no se incrusta")
         return ""
