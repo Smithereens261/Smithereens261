@@ -7,6 +7,7 @@ import html
 import json
 import os
 import sys
+import base64
 import urllib.request
 from pathlib import Path
 
@@ -16,6 +17,8 @@ POSTERS = [
     (ROOT / "assets" / "poster-mobile.template.svg", ROOT / "assets" / "poster-mobile.svg"),
 ]
 LOGIN = os.environ.get("GITHUB_USER") or os.environ.get("GITHUB_REPOSITORY_OWNER") or "Smithereens261"
+HEADER_GIF = ROOT / "assets" / "header.gif"
+MAX_GIF_BYTES = 5 * 1024 * 1024
 PALETTE = ["#f0731f", "#3557e6", "#efe4cf", "#6f6a60"]
 
 QUERY = """
@@ -114,6 +117,20 @@ def build(user):
     }
 
 
+def header_gif():
+    """Embeds assets/header.gif (if present) in the blue ID box, with the duotone filter."""
+    if not HEADER_GIF.exists():
+        return ""
+    data = HEADER_GIF.read_bytes()
+    if len(data) > MAX_GIF_BYTES:
+        print(f"header.gif pesa {len(data) // 1024} KB (máximo {MAX_GIF_BYTES // 1024} KB): no se incrusta")
+        return ""
+    b64 = base64.b64encode(data).decode()
+    return (f'<img src="data:image/gif;base64,{b64}" alt="" style="position: absolute; left: 0; top: 0; '
+            'width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.35); '
+            'mix-blend-mode: multiply"/>')
+
+
 def placeholder():
     return {"CONTRIBS": "—", "CONTRIBS_W": "0", "STREAK": "—", "STREAK_W": "0", "LONGEST": "—", "REPOS": "—",
             "LANG_BAR": '<div style="flex: 1; background: #1d1d22"></div>', "LANG_LEGEND": "<span>—</span>", "UPDATED": "—"}
@@ -129,6 +146,7 @@ def main():
         if not token:
             sys.exit("Set GH_TOKEN (the workflow passes it in).")
         values = build(fetch(token))
+    values["HEADER_GIF"] = header_gif()
     for template, output in POSTERS:
         svg = template.read_text(encoding="utf-8")
         for key, val in values.items():
