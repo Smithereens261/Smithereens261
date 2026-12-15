@@ -79,7 +79,7 @@ a{color:#f0731f}a:hover{color:#efe4cf}
 </div>
 <div style="border: 1.5px solid #3557e6; padding: 18px; display: flex; flex-direction: column; gap: 11px; font-family: 'Space Mono', monospace; font-size: 14px">
 <div style="color: #f0731f; letter-spacing: 2px; font-size: 13px">04 — ACTIVITY</div>
-<div style="display: flex; justify-content: space-between"><span>contributions / year</span><span style="color: #f0731f; font-weight: 700">5</span></div>
+<div style="display: flex; justify-content: space-between"><span>contributions / year</span><span style="color: #f0731f; font-weight: 700">6</span></div>
 <div style="height: 6px; background: #1d1d22"><div class="grow" style="width: 4%; height: 6px; background: #f0731f"></div></div>
 <div style="display: flex; justify-content: space-between"><span>current streak</span><span style="color: #3557e6; font-weight: 700">1 day</span></div>
 <div style="height: 6px; background: #1d1d22"><div class="grow d2" style="width: 100%; height: 6px; background: #3557e6"></div></div>
