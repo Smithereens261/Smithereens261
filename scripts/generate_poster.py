@@ -130,21 +130,20 @@ def header_gif():
         print(f"{found.name} pesa {found.stat().st_size // 1024} KB (máximo {MAX_GIF_BYTES // 1024} KB): no se incrusta")
         return ""
     from io import BytesIO
-    from PIL import Image, ImageEnhance, ImageOps, ImageSequence
+    from PIL import Image, ImageEnhance, ImageOps
 
     src = Image.open(found)
+    total = getattr(src, "n_frames", 1)
+    step = max(1, total // 90)  # keep at most ~90 frames
     frames, durations = [], []
-    all_frames = list(ImageSequence.Iterator(src))
-    step = max(1, len(all_frames) // 90)  # keep at most ~90 frames
-    for i, frame in enumerate(all_frames):
-        if i % step:
-            continue
-        gray = frame.convert("L")
+    for i in range(0, total, step):
+        src.seek(i)  # each frame must be read right after seeking (the iterator reuses one image)
+        gray = src.convert("RGB").convert("L")
         gray = ImageEnhance.Contrast(gray).enhance(1.35)
         gray = ImageOps.fit(gray, (480, 200), method=Image.LANCZOS)
         duo = ImageOps.colorize(gray, black="#0b0b0d", white="#3557e6")
         frames.append(duo.convert("P", palette=Image.ADAPTIVE, colors=64))
-        durations.append(frame.info.get("duration", src.info.get("duration", 80)) * step)
+        durations.append(src.info.get("duration", 80) * step)
     buf = BytesIO()
     frames[0].save(buf, "GIF", save_all=True, append_images=frames[1:], duration=durations, loop=0, optimize=True)
     b64 = base64.b64encode(buf.getvalue()).decode()
