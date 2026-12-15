@@ -17,7 +17,7 @@ POSTERS = [
     (ROOT / "assets" / "poster-mobile.template.svg", ROOT / "assets" / "poster-mobile.svg"),
 ]
 LOGIN = os.environ.get("GITHUB_USER") or os.environ.get("GITHUB_REPOSITORY_OWNER") or "Smithereens261"
-HEADER_GIF = ROOT / "assets" / "header.gif"
+HEADER_GIF = ROOT / "assets" / "header.GIF"
 MAX_GIF_BYTES = 5 * 1024 * 1024
 PALETTE = ["#f0731f", "#3557e6", "#efe4cf", "#6f6a60"]
 
